@@ -1,0 +1,26 @@
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+aside {
+  width: 260px;
+  border-right: 1px solid var(--surface-300);
+  padding: 1rem;
+
+  li {
+    list-style: none;
+    padding: .5rem;
+    cursor: pointer;
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--surface-200);
+    }
+  }
+}
+
+main {
+  flex: 1;
+  padding: 1rem;
+}

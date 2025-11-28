@@ -1,0 +1,72 @@
+<p-table
+  [value]="data"
+  [columns]="config.columns"
+  [paginator]="config.paginator"
+  [rows]="config.rows || 10"
+  [rowsPerPageOptions]="config.rowsPerPageOptions"
+   filterDisplay="row"   
+
+>
+  <!-- CAPTION -->
+  <ng-template pTemplate="caption">
+    <ng-container *ngIf="config.captionTemplate; else defaultCaption">
+      <ng-container *ngTemplateOutlet="config.captionTemplate"></ng-container>
+    </ng-container>
+
+    <ng-template #defaultCaption>
+      <div class="table-caption">{{ config.caption || '' }}</div>
+    </ng-template>
+  </ng-template>
+
+  <!-- HEADER -->
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th *ngFor="let col of columns"
+          [pSortableColumn]="col.sortable ? col.field : null"
+          [style.width]="col.width">
+        {{ col.header }}
+        <p-sortIcon *ngIf="col.sortable" [field]="col.field"></p-sortIcon>
+
+        <!-- PrimeNG 19 column filter -->
+       <p-columnFilter
+          *ngIf="col.filter"
+          [field]="col.field"
+          matchMode="contains"
+          placeholder="Search"
+          display="row"
+        ></p-columnFilter>
+      </th>
+    </tr>
+  </ng-template>
+
+  <!-- BODY -->
+  <ng-template pTemplate="body" let-row let-columns="columns">
+    <tr>
+      <td *ngFor="let col of columns">
+        <ng-container *ngIf="col.bodyTemplate; else defaultCell">
+          <ng-container *ngTemplateOutlet="col.bodyTemplate; context:{ $implicit: row }"></ng-container>
+        </ng-container>
+        <ng-template #defaultCell>{{ row[col.field] }}</ng-template>
+      </td>
+    </tr>
+  </ng-template>
+
+  <!-- EDITOR -->
+  <ng-template pTemplate="editor" let-row let-col>
+    <ng-container *ngIf="col.editorTemplate; else defaultEditor">
+      <ng-container *ngTemplateOutlet="col.editorTemplate; context:{ $implicit: row }"></ng-container>
+    </ng-container>
+
+    <ng-template #defaultEditor>
+      <!-- <input pInputText [(ngModel)]="row[col.field]" /> -->
+    </ng-template>
+  </ng-template>
+
+  <!-- ROW EXPANSION -->
+  <ng-template pTemplate="rowexpansion" let-row>
+    <ng-container *ngIf="config.expansionTemplate">
+      <ng-container *ngTemplateOutlet="config.expansionTemplate; context:{ $implicit: row }"></ng-container>
+    </ng-container>
+  </ng-template>
+
+</p-table>

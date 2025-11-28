@@ -1,0 +1,18 @@
+<div class="layout">
+  <aside>
+    <ul>
+      <li *ngFor="let m of modes" (click)="select(m)">
+        {{ m.label }}
+      </li>
+    </ul>
+  </aside>
+
+  <main>
+    @if (selected()) {
+      <superTable
+        [config]="selected()!.config"
+        [data]="selected()!.data">
+      </superTable>
+    }
+  </main>
+</div>

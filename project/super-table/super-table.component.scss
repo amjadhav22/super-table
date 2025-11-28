@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+:host ::ng-deep .p-datatable {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datatable-striped tbody > tr:nth-child(even) {
+  background: var(--surface-50);
+}
+
+:host ::ng-deep .p-datatable-gridlines td,
+:host ::ng-deep .p-datatable-gridlines th {
+  border: 1px solid var(--surface-200);
+}
